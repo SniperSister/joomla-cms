@@ -2,10 +2,11 @@ describe('Test that menus administrator API endpoint', () => {
   afterEach(() => cy.task('queryDB', "DELETE FROM #__menu_types WHERE title = 'automated test administrator menu' "));
 
   it('can deliver a list of administrator menus', () => {
+    cy.db_createMenuType({ title: 'automated test administrator menu', client_id: 1 })
     cy.api_get('/menus/administrator')
       .then((response) => cy.wrap(response).its('body').its('data.0').its('attributes')
         .its('title')
-        .should('include', 'Main Menu'));
+        .should('include', 'automated test administrator menu'));
   });
 
   it('can deliver a single administrator menu', () => {
